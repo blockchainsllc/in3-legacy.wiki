@@ -1,3 +1,8 @@
+This is the main wiki for the Incubed.
+
+INCUBED = A trustless I**N**centivized remote **N**ode **N**etwork = IN3
+
+
 ## Nodes 
 
 The IN3-Network is a decentralized permissionless Network, where anybody can setup a node and register this node in a smart contract, called the registry. Nodes should also store a deposit, which they would lose, if they are signing wrong blockhashes. This will lead to more trust and more request will lead to more payment. 
@@ -26,14 +31,6 @@ The Client is sending a JSON-RPC-Request to a randomly choosen node including a 
 By doing so, these validatores would risk their previously stored deposit in case they would give a wrong hash, because these signed Blockchashes can be used to convict the signer directly in the registry-contract.
 The client can then verify the response by replaying this transaction in a local evm and validate all values by using the Merkele-Proofs.
 
-For more Details, see [Etherem Verification and MerkleProos](Ethereum-Verification-and-MerkleProof).
+For more Details, see [Etherem Verification and MerkleProofs](Ethereum-Verification-and-MerkleProof).
 
-
-
-
-
-
-This is the main wiki for the Incubed.
-
-**N**etworkService 
 
