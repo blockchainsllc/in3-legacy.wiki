@@ -253,7 +253,11 @@ Prooving an account-value applies to these functions:
 
 ### eth_getProof
 
-For the Transaction or Block Proofs all needed data can be found in the block itself and retrieved through standard rpc calls, but if we want to approve the values of an account, we need the MerkleTree of the state, which is not accessable through the standard rpc. That's why we have forked [parity](https://github.com/slockit/parity) and added one additional rpc-method: `eth_getProof`
+For the Transaction or Block Proofs all needed data can be found in the block itself and retrieved through standard rpc calls, but if we want to approve the values of an account, we need the MerkleTree of the state, which is not accessable through the standard rpc. That's why we have created a [EIP](https://github.com/ethereum/EIPs/issues/1186) to add this function and also implemented this in geth and parity:
+
+- [parity](https://github.com/paritytech/parity/pull/9001) (Status: pending pull request) - [Docker](https://hub.docker.com/r/slockit/parity-in3/tags/)
+- [geth](https://github.com/ethereum/go-ethereum/pull/17737) (Status: pending pull request) - [Docker](https://hub.docker.com/r/slockit/geth-in3/tags/)
+
 
 This function accepts 3 parameter :
 1. `account` - the address of the account to proof
@@ -424,5 +428,6 @@ For Verifying you need to follow these steps:
   return result.vm.return
 ```
 
+In the future we will be using the same approach to verify calls with ewasm.
 
 
