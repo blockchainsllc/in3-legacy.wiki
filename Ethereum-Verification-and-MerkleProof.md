@@ -174,7 +174,7 @@ transactionReceipt = rlp.encode([
     l.topics.map( bytes32 ),
     bytes( l.data )
   ])
-])
+].slice(r.status === null && r.root === null ? 1 : 0))
 ``` 
 
 3. verify the merkleProof of the transaction receipt with
