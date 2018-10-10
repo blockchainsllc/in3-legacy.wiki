@@ -397,14 +397,14 @@ For Verifying you need to follow these steps:
     const account = new Account([ac.nonce, ac.balance, ac.stateRoot, ac.codeHash])
 
     // if we have a code, we will set the code
-    if (ac.code) account.setCode( trie, bytes( ac.code ))
+    if (ac.code) account.setCode( state, bytes( ac.code ))
 
     // set all storage-values
     for (const s of ac.storageProof)
-      account.setStorage( trie, bytes32( s.key ), rlp.encode( bytes32( s.value )))
+      account.setStorage( state, bytes32( s.key ), rlp.encode( bytes32( s.value )))
 
     // set the account data
-    trie.put( address( adr ), account.serialize())
+    state.put( address( adr ), account.serialize())
   }
 
   // add listener on each step to make sure it uses only values found in the proof
