@@ -54,7 +54,7 @@ The servers will measure the $`A\scriptstyle availability`$ by checking periodic
 Based on the longtime ( >1 day ) and shorttime ( <1 day ) availibility the score is calculated:
 
 ```math
-score =  \frac{ (A_{long} + A_{short}) \cdot C_{max}{2 \cdot weight}
+score =  \frac{ (A_{long} + A_{short}) \cdot C_{max}}{2 \cdot weight}
 ```
 
 - $`A_{long}`$ - tha ratio between valid request received and sent within the last month
