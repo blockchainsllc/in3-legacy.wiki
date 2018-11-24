@@ -25,9 +25,7 @@ In order to incentivize a node to serve requests to clients there must be someth
 
 As a simple rule we can define: 
 
-```math
-The incubed network will serve your client requests, if you also run a honest node.
-```
+> **The incubed network will serve your client requests, if you also run a honest node.**
 
 This requires to connect a client key (used to sign his requests) with a registered server.
 clients are able to share keys as long as the owner of the node is able to ensure their security. This makes it possible to use one key for the same mobile app or device.
@@ -89,6 +87,21 @@ weight =  \frac{ {R\scriptstyle served} \cdot {S\scriptstyle total} } {{R\script
 
 Each node will update the $`score`$ and ther $`weight`$ for the other nodes after each check and this way prioritize incoming requests.
 
-## Registry
+## Free Access
 
+Each node may allow free access for clients without any signature. A special option `--freeScore=2` is used when starting the server. For any client requests without a signature this this $`score`$ is used. Setting this value to 0 would not allow any free clients.
+
+```
+  if (!signature) score = conf.freeScroe
+```
+
+A low value for freeScore would server requests only if the current load or the open requests are less then this number, which would mean, that getting a response from the network without signing may take very long because this client would send a lot of requests until he is lucky enough to get a response if the load is high. The chances are a lot better if the load is very low.
+
+## Convict
+
+Even though servers may are allowed to register without a deposit, convicting is still a hard punishment. Because in this case the server is not part of the regikstry anymore and all his connected clients would be treated as without signature. In this case his devices or app will propably stop working or be exremly slow. (depending on the freeScore configured in the all the nodes)
+
+## Handling conflicts
+
+In case of a conflict, each client has now at least one server he knows he can trust, since it is run by the same owner. This makes it impossible for attackers to use Blacklist-Attacks or other threats which can be solved by requiring a response from the "home"-node.
 
