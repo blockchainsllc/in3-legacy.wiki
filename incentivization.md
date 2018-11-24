@@ -39,7 +39,7 @@ The servers will measure the `availability` by checking periodcly (like every ho
 Based on the longtime ( >1 day ) and shorttime ( <1 day ) availibility the score is calculated:
 
 ```math
-score =  \frac{ (A\scriptstyle long + A\scriptstyle short) * cap\scriptstyle short max}{2 * weight}
+score =  \frac{ (A\scriptstyle {long} + A\scriptstyle {short}) * cap\scriptstyle {max}}{2 weight}
 ```
 
 - `availibilityLong` - tha ratio between valid request received and sent within the last month
