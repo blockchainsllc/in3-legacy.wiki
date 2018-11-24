@@ -39,13 +39,13 @@ The servers will measure the `availability` by checking periodcly (like every ho
 Based on the longtime ( >1 day ) and shorttime ( <1 day ) availibility the score is calculated:
 
 ```math
-score =  \frac{ ({A\scriptstyle long} + {A\scriptstyle short}) \cdot {cap\scriptstyle max}}{2 weight}
+score =  \frac{ ({A\scriptstyle long} + {A\scriptstyle short}) \cdot {Cap\scriptstyle max}}{2 weight}
 ```
 
-- `availibilityLong` - tha ratio between valid request received and sent within the last month
-- `availibilityShort` - tha ratio between valid request received and sent within the last 24h
-- `weight` - the weight of the incoming request from that servers clients (See LoadBalancing)
-- `maxCap`  the maximal Numbner of open Requests the server can handle ( will be configured when starting the server )
+- $`A\scriptstyle long`$ - tha ratio between valid request received and sent within the last month
+- $`A\scriptstyle short`$ - tha ratio between valid request received and sent within the last 24h
+- $`weight`$ - the weight of the incoming request from that servers clients (See LoadBalancing)
+- $`Cap\scriptstyle max`$  the maximal Number of open Requests the server can handle ( will be configured when starting the server )
 
 
 This score is then used as priority, for incoming requests. this is done by keeping Track of the number of currently open or serving requests. Whenever a new Requests comes in, the node will do the following:
@@ -66,7 +66,7 @@ In a optimal network each server will handle the same amount as he servers and a
 So for each node the weight can be calculated by:
 
 ```math
-weight =  \frac{ {R\scriptstyle served} \cdot {R\scriptstyle total} \cdot {N\scriptstyle total} } { {N\scriptstyle connected}  } 
+weight =  \frac{ {R\scriptstyle served} \cdot {N\scriptstyle total} } {{R\scriptstyle total} \cdot {N\scriptstyle connected}  } 
 ```
 - $`R\scriptstyle served`$ - number of request serverd to one of the clients connected to  the node
 - $`R\scriptstyle total`$ - total number of request serverd 
