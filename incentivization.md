@@ -35,7 +35,7 @@ The key is registered in a client-contract, holding a mapping from the key to th
 ![Alt text](./registry.svg)
 
 
-## Esuring Client Access
+## Ensuring Client Access
 
 Connecting a client key to a server does not mean he relies on it, but simply his requests will be serverd in the same quality as the connected node will serve other clients. 
 This creates a very strong incentive to deliver all clients, because if a server node would be offline or refuses to deliver, eventually other nodes would also deliver less or even stop responding to requests coming from the connected clients.
@@ -54,13 +54,13 @@ The servers will measure the $`A\scriptstyle availability`$ by checking periodic
 Based on the longtime ( >1 day ) and shorttime ( <1 day ) availibility the score is calculated:
 
 ```math
-score =  \frac{ ({A\scriptstyle long} + {A\scriptstyle short}) \cdot {Cap\scriptstyle max}}{2 \cdot weight}
+score =  \frac{ (A_{long} + A_{short}) \cdot C_{max}{2 \cdot weight}
 ```
 
-- $`A\scriptstyle long`$ - tha ratio between valid request received and sent within the last month
-- $`A\scriptstyle short`$ - tha ratio between valid request received and sent within the last 24h
+- $`A_{long}`$ - tha ratio between valid request received and sent within the last month
+- $`A_{short}`$ - tha ratio between valid request received and sent within the last 24h
 - $`weight`$ - the weight of the incoming request from that servers clients (See LoadBalancing)
-- $`Cap\scriptstyle max`$  the maximal Number of open Requests the server can handle ( will be taken from the rergistry )
+- $`C_{max}`$  the maximal Number of open Requests the server can handle ( will be taken from the rergistry )
 
 
 This score is then used as priority, for incoming requests. this is done by keeping Track of the number of currently open or serving requests. Whenever a new Requests comes in, the node will do the following:
@@ -81,12 +81,12 @@ In a optimal network each server would handle the same amount as he servers and 
 So for each node the weight can be calculated by:
 
 ```math
-weight =  \frac{ {R\scriptstyle served} \cdot {C\scriptstyle total} } {{R\scriptstyle total} \cdot {C\scriptstyle node} } 
+weight_n =  \frac{ R_n \cdot {\displaystyle\sum_{i=0}^n} C_i } { {\displaystyle\sum_{i=0}^n} R_i \cdot C_n  } 
 ```
-- $`R\scriptstyle served`$ - number of request serverd to one of the clients connected to  the node
-- $`R\scriptstyle total`$ - total number of request serverd 
-- $`C\scriptstyle total`$ - total number of capacities of the registered servers
-- $`C\scriptstyle node`$ - Capacity of the registered node 
+- $`R_n`$ - number of request serverd to one of the clients connected to the node
+- $`{\displaystyle\sum_{i=0}^n} R_i`$ - total number of request serverd 
+- $`{\displaystyle\sum_{i=0}^n} C_i`$ - total number of capacities of the registered servers
+- $`C_n`$ - Capacity of the registered node 
 
 Each node will update the $`score`$ and ther $`weight`$ for the other nodes after each check and this way prioritize incoming requests.
 
