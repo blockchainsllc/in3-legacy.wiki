@@ -27,18 +27,19 @@ If we we require each client to sign requests then can lookup the clients addres
 
 To actually figure out which node delivers to clients, each server node will use one of the client keys to send Test-Requests and measure the Availability based on verified responses.
 
+```math
+A\scriptstyle availability = \frac{ R\scriptstyle received }{ R\scriptstyle sent }
+```
+
 ![Alt text](./verifyingNodes.svg)
 
-```math
-availability = \frac{ R\scriptstyle received }{ R\scriptstyle sent }
-```
 
 The servers will measure the `availability` by checking periodcly (like every hour, in order to make sure a malicious server will not to respond to test requests only, these requests may be send through a anonymous network like tor)
 
 Based on the longtime ( >1 day ) and shorttime ( <1 day ) availibility the score is calculated:
 
 ```math
-score =  (availibilityLong + availibilityShort) / 2 / weight * maxCap
+score =  \frac{ (A\scriptstyle long + A\scriptstyle short) * cap\scriptstyle short max}{2 * weight}
 ```
 
 - `availibilityLong` - tha ratio between valid request received and sent within the last month
