@@ -30,7 +30,7 @@ To actually figure out which node delivers to clients, each server node will use
 ![Alt text](./verifyingNodes.svg)
 
 ```math
-availability = \cfrac{ R\scriptstyle received }{ R\scriptstyle sent }
+availability = \frac{ R\scriptstyle received }{ R\scriptstyle sent }
 ```
 
 The servers will measure the `availability` by checking periodcly (like every hour, in order to make sure a malicious server will not to respond to test requests only, these requests may be send through a anonymous network like tor)
