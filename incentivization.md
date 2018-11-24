@@ -37,7 +37,7 @@ The servers will measure the `availability` by checking periodcly (like every ho
 
 Based on the longtime ( >1 day ) and shorttime ( <1 day ) availibility the score is calculated:
 
-```math
+```math
 score =  (availibilityLong + availibilityShort) / 2 / weight * maxCap
 ```
 
