@@ -28,7 +28,7 @@ If we we require each client to sign requests then can lookup the clients addres
 To actually figure out which node delivers to clients, each server node will use one of the client keys to send Test-Requests and measure the Availability based on verified responses.
 
 ```math
-A\scriptstyle availability = \frac{ R\scriptstyle received }{ R\scriptstyle sent }
+{A\scriptstyle availability} = \frac{ R\scriptstyle received }{ R\scriptstyle sent }
 ```
 
 ![Alt text](./verifyingNodes.svg)
@@ -39,7 +39,7 @@ The servers will measure the `availability` by checking periodcly (like every ho
 Based on the longtime ( >1 day ) and shorttime ( <1 day ) availibility the score is calculated:
 
 ```math
-score =  \frac{ (A\scriptstyle {long} + A\scriptstyle {short}) * cap\scriptstyle {max}}{2 weight}
+score =  \frac{ ({A\scriptstyle long} + {A\scriptstyle short}) * {cap\scriptstyle max}}{2 weight}
 ```
 
 - `availibilityLong` - tha ratio between valid request received and sent within the last month
