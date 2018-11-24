@@ -65,5 +65,5 @@ This way nodes will reject requests with a lower score when load is increasing. 
 In a optimal network each server will handle the same amount as he servers and all clients will a equal share. In order to prevent situations where 80% of the requests come from clients bel,onging to the same node while the only delivering 10% of requests in the network, we need to decrease the score for clients sending more requests than their shares.
 
 ```math
-weight =  \frac{ {R\scriptstyle served} {R\scriptstyle total} {N\scriptstyle total} } { {N\scriptstyle connected}  } 
+weight =  \frac{ {R\scriptstyle served} \cdot {R\scriptstyle total} \cdot {N\scriptstyle total} } { {N\scriptstyle connected}  } 
 ```
