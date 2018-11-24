@@ -25,14 +25,16 @@ In order to incentivize a node to serve requests to clients there must be someth
 
 As a simple rule we can define: 
 
-> The incubed network will serve your client requests, if you also run a honest node.
+```math
+The incubed network will serve your client requests, if you also run a honest node.
+```
 
 This requires to connect a client key (used to sign his requests) with a registered server.
 clients are able to share keys as long as the owner of the node is able to ensure their security. This makes it possible to use one key for the same mobile app or device.
 The owner may also register as many keys as he wants for his server or even change them from time to time.
 The key is registered in a client-contract, holding a mapping from the key to the server-address.
 
-#ä Esuring Client Access
+## Esuring Client Access
 
 Connecting a client key to a server does not mean he relies on it, but simply his requests will be serverd in the same quality as the connected node will serve other clients. 
 This creates a very strong incentive to deliver all clients, because if a server node would be offline or refuses to deliver, eventually other nodes would also deliver less or even stop responding to requests coming from the connected clients.
