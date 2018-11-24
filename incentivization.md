@@ -81,7 +81,7 @@ In a optimal network each server would handle the same amount as he servers and 
 So for each node the weight can be calculated by:
 
 ```math
-weight =  \frac{ {R\scriptstyle served} \cdot {C\scriptstyle total} } {{R\scriptstyle total} \cdot {C\scriptstyle node  } 
+weight =  \frac{ {R\scriptstyle served} \cdot {C\scriptstyle total} } {{R\scriptstyle total} \cdot {C\scriptstyle node} } 
 ```
 - $`R\scriptstyle served`$ - number of request serverd to one of the clients connected to  the node
 - $`R\scriptstyle total`$ - total number of request serverd 
