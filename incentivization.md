@@ -43,7 +43,7 @@ This creates a very strong incentive to deliver all clients, because if a server
 To actually figure out which node delivers to clients, each server node will use one of the client keys to send Test-Requests and measure the Availability based on verified responses.
 
 ```math
-{A = \frac{ R_{received} }{ R_{sent} }
+A = \frac{ R_{received} }{ R_{sent} }
 ```
 
 ![Alt text](./verifyingNodes.svg)
