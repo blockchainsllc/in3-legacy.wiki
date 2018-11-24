@@ -66,10 +66,10 @@ In a optimal network each server will handle the same amount as he servers and a
 So for each node the weight can be calculated by:
 
 ```math
-weight =  \frac{ {R\scriptstyle served} \cdot {N\scriptstyle total} } {{R\scriptstyle total} \cdot {N\scriptstyle connected}  } 
+weight =  \frac{ {R\scriptstyle served} \cdot {S\scriptstyle total} } {{R\scriptstyle total} \cdot {S\scriptstyle connected}  } 
 ```
 - $`R\scriptstyle served`$ - number of request serverd to one of the clients connected to  the node
 - $`R\scriptstyle total`$ - total number of request serverd 
-- $`N\scriptstyle total`$ - total number of registered servers
-- $`N\scriptstyle connected`$ - number of registered servers in this cluster
+- $`S\scriptstyle total`$ - total number of registered servers
+- $`S\scriptstyle connected`$ - number of registered servers in this cluster
 
