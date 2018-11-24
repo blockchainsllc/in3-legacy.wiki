@@ -21,9 +21,21 @@ While this removes the single point of failure it introduces the risc of trust. 
 
 In order to incentivize a node to serve requests to clients there must be something to gain (payment) or to lose ( access to other nodes for it's clients ).
 
-### Ensuring access for clients 
+## Connecting Clients and Server
 
-If we we require each client to sign requests then can lookup the clients address and connect it to a server node. Even though this client can still ask any registered node in the network, the quality or priority this client will be serves depends on the quality of service of his server node. This creates a very strong incentive to deliver all clients, because if a server node would be offline or refuses to deliver, eventually other nodes would also deliver less or even stop responding to requests coming from his clients.
+As a simple rule we can define: 
+
+> The incubed network will serve your client requests, if you also run a honest node.
+
+This requires to connect a client key (used to sign his requests) with a registered server.
+clients are able to share keys as long as the owner of the node is able to ensure their security. This makes it possible to use one key for the same mobile app or device.
+The owner may also register as many keys as he wants for his server or even change them from time to time.
+The key is registered in a client-contract, holding a mapping from the key to the server-address.
+
+#ä Esuring Client Access
+
+Connecting a client key to a server does not mean he relies on it, but simply his requests will be serverd in the same quality as the connected node will serve other clients. 
+This creates a very strong incentive to deliver all clients, because if a server node would be offline or refuses to deliver, eventually other nodes would also deliver less or even stop responding to requests coming from the connected clients.
 
 To actually figure out which node delivers to clients, each server node will use one of the client keys to send Test-Requests and measure the Availability based on verified responses.
 
@@ -34,7 +46,7 @@ To actually figure out which node delivers to clients, each server node will use
 ![Alt text](./verifyingNodes.svg)
 
 
-The servers will measure the `availability` by checking periodcly (like every hour, in order to make sure a malicious server will not to respond to test requests only, these requests may be send through a anonymous network like tor)
+The servers will measure the $`A\scriptstyle availability`$ by checking periodicly (like every hour, in order to make sure a malicious server will not to respond to test requests only, these requests may be send through a anonymous network like tor)
 
 Based on the longtime ( >1 day ) and shorttime ( <1 day ) availibility the score is calculated:
 
@@ -62,7 +74,7 @@ This way nodes will reject requests with a lower score when load is increasing. 
 
 ## LoadBalancing
 
-In a optimal network each server would handle the same amount as he servers and all clients will a equal share. In order to prevent situations where 80% of the requests come from clients bel,onging to the same node while the only delivering 10% of requests in the network, we need to decrease the score for clients sending more requests than their shares.
+In a optimal network each server would handle the same amount as he servers and all clients would have a equal share. In order to prevent situations where 80% of the requests come from clients belonging to the same node while the node is only delivering 10% of requests in the network, we need to decrease the score for clients sending more requests than their shares.
 So for each node the weight can be calculated by:
 
 ```math
@@ -72,4 +84,9 @@ weight =  \frac{ {R\scriptstyle served} \cdot {S\scriptstyle total} } {{R\script
 - $`R\scriptstyle total`$ - total number of request serverd 
 - $`S\scriptstyle total`$ - total number of registered servers
 - $`S\scriptstyle connected`$ - number of registered servers in this cluster
+
+Each node will update the $`score`$ and ther $`weight`$ for the other nodes after each check and this way prioritize incoming requests.
+
+## Registry
+
 
