@@ -29,8 +29,11 @@ As a simple rule we can define:
 
 This requires to connect a client key (used to sign his requests) with a registered server.
 clients are able to share keys as long as the owner of the node is able to ensure their security. This makes it possible to use one key for the same mobile app or device.
-The owner may also register as many keys as he wants for his server or even change them from time to time.
+The owner may also register as many keys as he wants for his server or even change them from time to time. (as long as only one client key points to one server)
 The key is registered in a client-contract, holding a mapping from the key to the server-address.
+
+![Alt text](./registry.svg)
+
 
 ## Esuring Client Access
 
@@ -57,7 +60,7 @@ score =  \frac{ ({A\scriptstyle long} + {A\scriptstyle short}) \cdot {Cap\script
 - $`A\scriptstyle long`$ - tha ratio between valid request received and sent within the last month
 - $`A\scriptstyle short`$ - tha ratio between valid request received and sent within the last 24h
 - $`weight`$ - the weight of the incoming request from that servers clients (See LoadBalancing)
-- $`Cap\scriptstyle max`$  the maximal Number of open Requests the server can handle ( will be configured when starting the server )
+- $`Cap\scriptstyle max`$  the maximal Number of open Requests the server can handle ( will be taken from the rergistry )
 
 
 This score is then used as priority, for incoming requests. this is done by keeping Track of the number of currently open or serving requests. Whenever a new Requests comes in, the node will do the following:
@@ -78,14 +81,16 @@ In a optimal network each server would handle the same amount as he servers and 
 So for each node the weight can be calculated by:
 
 ```math
-weight =  \frac{ {R\scriptstyle served} \cdot {S\scriptstyle total} } {{R\scriptstyle total} \cdot {S\scriptstyle connected}  } 
+weight =  \frac{ {R\scriptstyle served} \cdot {C\scriptstyle total} } {{R\scriptstyle total} \cdot {C\scriptstyle node  } 
 ```
 - $`R\scriptstyle served`$ - number of request serverd to one of the clients connected to  the node
 - $`R\scriptstyle total`$ - total number of request serverd 
-- $`S\scriptstyle total`$ - total number of registered servers
-- $`S\scriptstyle connected`$ - number of registered servers in this cluster
+- $`C\scriptstyle total`$ - total number of capacities of the registered servers
+- $`C\scriptstyle node`$ - Capacity of the registered node 
 
 Each node will update the $`score`$ and ther $`weight`$ for the other nodes after each check and this way prioritize incoming requests.
+
+The Capacity of a node is the maximal number of parall request it can handle and is stored in the ServerRegistry. This way all client know the cap and will weight the nodes accordingly which leads to more load to stronger servers. A node declaring a high capacity will gain a higher score and so its clients will get more reliable responses, but on the other hand if you can not deliver the load you may lose your availibility and so you score.
 
 ## Free Access
 

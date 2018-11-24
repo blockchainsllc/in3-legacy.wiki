@@ -1,6 +1,7 @@
 digraph minimal_nonplanar_graphs {
-  node [style=filled]
-
+  node [style=filled  fontname="Helvetica"]
+ fontname="Helvetica"
+ edge[ fontname="Helvetica"]
 
 subgraph cluster_pow {
   label="Proof or Work"  color=lightblue  style=filled

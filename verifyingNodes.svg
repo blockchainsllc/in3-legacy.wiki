@@ -12,19 +12,19 @@
 <g id="clust1" class="cluster">
 <title>cluster_1</title>
 <polygon fill="#add8e6" stroke="#add8e6" points="18.4337,-8 18.4337,-298 364.0663,-298 364.0663,-8 18.4337,-8"/>
-<text text-anchor="middle" x="191.25" y="-282.8" font-family="Times,serif" font-size="14.00" fill="#000000">Verifying Nodes</text>
+<text text-anchor="middle" x="191.25" y="-282.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#000000">Verifying Nodes</text>
 </g>
 <!-- A -->
 <g id="node1" class="node">
 <title>A</title>
 <ellipse fill="#ffffff" stroke="#ffffff" cx="197.7771" cy="-250" rx="27" ry="18"/>
-<text text-anchor="middle" x="197.7771" y="-245.8" font-family="Times,serif" font-size="14.00" fill="#000000">A</text>
+<text text-anchor="middle" x="197.7771" y="-245.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#000000">A</text>
 </g>
 <!-- B -->
 <g id="node2" class="node">
 <title>B</title>
 <ellipse fill="#ffffff" stroke="#ffffff" cx="144.7771" cy="-196" rx="27" ry="18"/>
-<text text-anchor="middle" x="144.7771" y="-191.8" font-family="Times,serif" font-size="14.00" fill="#000000">B</text>
+<text text-anchor="middle" x="144.7771" y="-191.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#000000">B</text>
 </g>
 <!-- A&#45;&gt;B -->
 <g id="edge1" class="edge">
@@ -36,7 +36,7 @@
 <g id="node3" class="node">
 <title>C</title>
 <ellipse fill="#ffffff" stroke="#ffffff" cx="144.7771" cy="-34" rx="27" ry="18"/>
-<text text-anchor="middle" x="144.7771" y="-29.8" font-family="Times,serif" font-size="14.00" fill="#000000">C</text>
+<text text-anchor="middle" x="144.7771" y="-29.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#000000">C</text>
 </g>
 <!-- A&#45;&gt;C -->
 <g id="edge2" class="edge">
@@ -48,7 +48,7 @@
 <g id="node4" class="node">
 <title>D</title>
 <ellipse fill="#ffffff" stroke="#ffffff" cx="190.7771" cy="-88" rx="27" ry="18"/>
-<text text-anchor="middle" x="190.7771" y="-83.8" font-family="Times,serif" font-size="14.00" fill="#000000">D</text>
+<text text-anchor="middle" x="190.7771" y="-83.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#000000">D</text>
 </g>
 <!-- A&#45;&gt;D -->
 <g id="edge3" class="edge">
@@ -60,7 +60,7 @@
 <g id="node5" class="node">
 <title>E</title>
 <ellipse fill="#ffffff" stroke="#ffffff" cx="283.7771" cy="-142" rx="27" ry="18"/>
-<text text-anchor="middle" x="283.7771" y="-137.8" font-family="Times,serif" font-size="14.00" fill="#000000">E</text>
+<text text-anchor="middle" x="283.7771" y="-137.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#000000">E</text>
 </g>
 <!-- A&#45;&gt;E -->
 <g id="edge4" class="edge">
