@@ -29,7 +29,7 @@ To actually figure out which node delivers to clients, each server node will use
 
 ![Alt text](./verifyingNodes.svg)
 
-```math #availibility
+```math
 availability = \cfrac{ R\scriptstyle received }{ R\scriptstyle sent }
 ```
 
