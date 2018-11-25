@@ -104,7 +104,7 @@ A low value for freeScore would server requests only if the current load or the 
 
 ## Convict
 
-Even though servers may are allowed to register without a deposit, convicting is still a hard punishment. Because in this case the server is not part of the regikstry anymore and all his connected clients would be treated as without signature. In this case his devices or app will propably stop working or be exremly slow. (depending on the freeScore configured in the all the nodes)
+Even though servers are allowed to register without a deposit, convicting is still a hard punishment. Because in this case the server is not part of the regikstry anymore and all his connected clients would be treated as without signature. In this case his devices or app will propably stop working or be exremly slow. (depending on the freeScore configured in the all the nodes)
 
 ## Handling conflicts
 
